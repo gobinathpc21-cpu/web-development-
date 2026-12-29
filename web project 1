@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>II B.Sc IT Weekly Timetable</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #33333340;
+        }
+
+        .college-header {
+            text-align: center;
+            padding: 20px 10px;
+            background: linear-gradient(120deg, #5533a5, #667eea);
+            border-radius: 12px;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .college-header h1 {
+            font-size: 26px;
+            margin: 5px;
+        }
+
+        .college-header h3 {
+            margin: 12px 0;
+        }
+
+        .college-header p {
+            letter-spacing: 2px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #5533a5;
+            margin-top: 30px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 13px 9px;
+            text-align: center;
+        }
+
+        th {
+            background: #5533a5;
+            color: white;
+        }
+
+        .day {
+            background: #e8e0ff;
+            font-weight: bold;
+        }
+
+        .subject {
+            background: #f4f0ff;
+            font-weight: bold;
+        }
+
+        .lab {
+            background: #d9f2ff;
+            font-weight: bold;
+        }
+
+        .break {
+            background: #ffe6a7;
+            font-weight: bold;
+        }
+
+        .lunch {
+            background: #ffd6d6;
+            font-weight: bold;
+        }
+
+        .nap {
+            background: #d8f5dc;
+            font-weight: bold;
+        }
+
+        .vac {
+            background: #e6e6e6;
+            font-weight: bold;
+        }
+
+        .faculty-table {
+            min-width: 400px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 8px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .college-header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="college-header">
+        <h1>SASURIE COLLEGE OF ARTS AND SCIENCE</h1>
+        <h3>II B.Sc INFORMATION TECHNOLOGY</h3>
+        <p>WEEKLY CLASS TIMETABLE</p>
+    </div>
+
+    <h2>Class Timetable</h2>
+
+    <div class="table-container">
+        <table id="timetable">
+            <thead>
+                <tr>
+                    <th>DAY</th>
+                    <th>1<br>9:00–9:45</th>
+                    <th>2<br>9:45–10:30</th>
+                    <th>BREAK<br>10:30–10:45</th>
+                    <th>3<br>10:45–11:30</th>
+                    <th>4<br>11:30–12:15</th>
+                    <th>LUNCH<br>12:15–1:15</th>
+                    <th>5<br>1:15–2:00</th>
+                    <th>NAP<br>2:00–2:15</th>
+                    <th>6<br>2:15–3:00</th>
+                    <th>BREAK<br>3:00–3:15</th>
+                    <th>7<br>3:15–4:00</th>
+                </tr>
+            </thead>
+            <tbody id="timetableBody"></tbody>
+        </table>
+    </div>
+
+    <h2>Faculty Details</h2>
+
+    <div class="table-container">
+        <table class="faculty-table">
+            <thead>
+                <tr>
+                    <th>S.NO</th>
+                    <th>SUBJECT</th>
+                    <th>FACULTY NAME</th>
+                </tr>
+            </thead>
+            <tbody id="facultyBody"></tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        <p>II B.Sc IT - Weekly Timetable</p>
+    </div>
+
+</div>
+
+<script>
+    const timetable = [
+        ["MONDAY", "OS", "TAM", "ENG", "WEB", "LIN", "IOT"],
+        ["TUESDAY", "TAM", "OS", "ENG", "WEB LAB", "WEB LAB", "WEB LAB"],
+        ["WEDNESDAY", "LIN LAB", "LIN LAB", "LIN", "IOT", "TAM", "IOT"],
+        ["THURSDAY", "OS", "LIN", "IOT", "LIN", "ENG", "TAM"],
+        ["FRIDAY", "ENG", "OS", "TAM", "LIN", "IOT", "TAM"]
+    ];
+
+    const timetableBody = document.getElementById("timetableBody");
+
+    timetable.forEach(day => {
+        let row = document.createElement("tr");
+
+        let dayCell = document.createElement("td");
+        dayCell.textContent = day[0];
+        dayCell.className = "day";
+        row.appendChild(dayCell);
+
+        // Period 1 and 2
+        addSubject(row, day[1]);
+        addSubject(row, day[2]);
+
+        // Break
+        addCell(row, "BREAK", "break");
+
+        // Period 3 and 4
+        addSubject(row, day[3]);
+        addSubject(row, day[4]);
+
+        // Lunch
+        addCell(row, "LUNCH", "lunch");
+
+        // Period 5
+        addSubject(row, day[5]);
+
+        // Power Nap
+        addCell(row, "POWER NAP", "nap");
+
+        // Period 6
+        addSubject(row, day[6]);
+
+        // Break
+        addCell(row, "BREAK", "break");
+
+        // Period 7
+        addCell(row, "VAC", "vac");
+
+        timetableBody.appendChild(row);
+    });
+
+    function addSubject(row, subject) {
+        let cell = document.createElement("td");
+        cell.textContent = subject;
+        cell.className = subject.includes("LAB") ? "lab" : "subject";
+        row.appendChild(cell);
+    }
+
+    function addCell(row, text, className) {
+        let cell = document.createElement("td");
+        cell.textContent = text;
+        cell.className = className;
+        row.appendChild(cell);
+    }
+
+    // Faculty Details
+    const faculty = [
+        ["1", "TAMIL", "Latha"],
+        ["2", "ENGLISH", "Aruna Prasanthini"],
+        ["3", "WEB", "Jegatheeshan"],
+        ["4", "IOT", "Abirami"],
+        ["5", "LINUX", "Arunraj"],
+        ["6", "OS", "Arunraj"]
+    ];
+
+    const facultyBody = document.getElementById("facultyBody");
+
+    faculty.forEach(item => {
+        let row = document.createElement("tr");
+
+        item.forEach(value => {
+            let cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        facultyBody.appendChild(row);
+    });
+</script>
+
+</body>
+</html>
